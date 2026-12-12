@@ -1,0 +1,15 @@
+# Noise filter for Antigravity (gitignore syntax): build output and binaries agents cannot use.
+# Not a secrets boundary. Secrets stay out of the tree; see .gitignore and SECURITY.md.
+build/
+.gradle/
+.idea/
+.cxx/
+gradle/wrapper/gradle-wrapper.jar
+*.apk
+*.aab
+*.jar
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.webp

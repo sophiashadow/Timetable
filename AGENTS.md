@@ -48,6 +48,13 @@ data is local Room storage; nothing leaves the device.
 - `.github/workflows/build.yml` — CI: unit tests, debug APK, signed release APK
   when keystore secrets are present.
 
+## Agent tool files (opencode, Antigravity)
+
+- `AGENTS.md` is the one source of truth. opencode reads it natively (and loads nested `AGENTS.md` files as it reads into a directory). Antigravity reads the workspace and parent `AGENTS.md`/`GEMINI.md` up to the repo root only; it does not load nested ones.
+- `opencode.jsonc` lists extra instruction files (`instructions`) and build output for the file watcher to skip (`watcher.ignore`). Permissions, providers and MCP servers are deliberately not committed; set them in your user config.
+- `.antigravityignore` keeps binaries and build output out of agent context. It is a noise filter, not a secrets boundary: secrets stay out of the tree (`.gitignore`, `SECURITY.md`).
+- Edit rules only here. Keep `CLAUDE.md`, `GEMINI.md` and the files above as pointers or config.
+
 ## Scope and authority
 
 1. Follow the owner's current explicit instruction.
