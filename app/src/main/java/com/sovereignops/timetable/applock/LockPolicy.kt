@@ -28,7 +28,7 @@ class LockPolicy(var enabled: Boolean, var timeoutMillis: Long) {
     fun onReturned(nowMillis: Long): Boolean {
         val left = leftAt
         leftAt = null
-        if (enabled && !locked && left != null && nowMillis - left >= timeoutMillis) locked = true
+        if (enabled && !locked && left != null && (nowMillis < left || nowMillis - left >= timeoutMillis)) locked = true
         return locked
     }
 
