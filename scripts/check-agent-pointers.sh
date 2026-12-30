@@ -11,7 +11,7 @@ check() { # file max_lines required_text
     if [ "$n" -gt "$max" ]; then echo "FAIL $f has $n lines (> $max): rules belong in AGENTS.md"; fail=1; fi
     if ! grep -q "$need" "$f"; then echo "FAIL $f does not reference $need"; fail=1; fi
 }
-check AGENTS.md 400 "Owner principles"
+check AGENTS.md 400 "Execution"
 check CLAUDE.md 20 "@AGENTS.md"
 check GEMINI.md 10 "@AGENTS.md"
 check .github/copilot-instructions.md 10 "AGENTS.md"
