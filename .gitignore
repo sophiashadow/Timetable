@@ -26,3 +26,10 @@ release/CHANGELOG.md
 
 # Kotlin compiler daemon logs
 .kotlin/
+
+# Local AI tool caches & secret hygiene
+!.env.example
+*.key
+.claude/settings.local.json
+.opencode/
+*.ai-scratch*
